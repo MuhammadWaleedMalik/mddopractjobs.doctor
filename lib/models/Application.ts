@@ -1,8 +1,8 @@
 import mongoose, { Schema, Document, Model } from 'mongoose';
 
 export interface IApplication extends Document {
-  jobId: mongoose.Schema.Types.ObjectId;
-  physicianId: mongoose.Schema.Types.ObjectId;
+  jobId: mongoose.Types.ObjectId;
+  physicianId: mongoose.Types.ObjectId;
   status: 'Pending' | 'Accepted' | 'Rejected' | 'Deleted';
   createdAt: Date;
   updatedAt: Date;
