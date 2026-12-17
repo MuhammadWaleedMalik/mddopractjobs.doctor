@@ -8,7 +8,7 @@ import { getAuthUser } from '@/lib/auth';
 export async function GET(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
     if (!authUser) return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
 
     const { searchParams } = new URL(req.url);
@@ -44,7 +44,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
 
     if (!authUser || authUser.role !== 'Physician') {
       return NextResponse.json({ message: 'Only Physicians can apply for jobs' }, { status: 403 });
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
     
     // Both Recruiters and Physicians can update the status depending on meaning, 
     // but Recruiters mainly accept/reject applications, and Physicians might withdraw(delete).

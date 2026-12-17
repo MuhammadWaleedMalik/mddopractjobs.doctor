@@ -6,7 +6,7 @@ import { getAuthUser } from '@/lib/auth';
 export async function GET(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
 
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 403 });
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
 export async function PATCH(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
 
     if (!authUser || authUser.role !== 'Admin') {
       return NextResponse.json({ message: 'Unauthorized' }, { status: 403 });

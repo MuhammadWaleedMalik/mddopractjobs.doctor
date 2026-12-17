@@ -3,8 +3,8 @@ import jwt from 'jsonwebtoken';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'fallback_secret';
 
-export function getAuthUser() {
-  const token = cookies().get('token')?.value;
+export async function getAuthUser() {
+  const token = (await cookies()).get('token')?.value;
   if (!token) return null;
 
   try {

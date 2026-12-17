@@ -11,7 +11,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const recruiterOnly = searchParams.get('recruiterOnly');
 
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
 
     if (recruiterOnly === 'true') {
       if (!authUser || authUser.role !== 'Recruiter') {
@@ -37,7 +37,7 @@ export async function GET(req: Request) {
 export async function POST(req: Request) {
   try {
     await connectToDatabase();
-    const authUser = getAuthUser();
+    const authUser = await getAuthUser();
 
     if (!authUser || authUser.role !== 'Recruiter') {
       return NextResponse.json({ message: 'Only Recruiters can post jobs' }, { status: 403 });
