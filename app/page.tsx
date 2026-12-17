@@ -103,7 +103,7 @@ export default function Home() {
       {/* Top Bar */}
       <div className="bg-[#4E5B73] text-white py-2 px-4 text-sm">
         <div className="max-w-7xl mx-auto flex justify-end items-center gap-4">
-          <span>1-800-776-8383</span>
+          <span>12345678</span>
           <span>|</span>
           <Link href="/contact" className="hover:text-gray-300">Contact</Link>
           <span>|</span>
