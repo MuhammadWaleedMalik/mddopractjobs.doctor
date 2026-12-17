@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import Application from '@/lib/models/Application';
@@ -14,7 +15,7 @@ export async function GET(req: Request) {
     const mode = searchParams.get('mode');
 
     if (authUser.role === 'Physician') {
-      const apps = await Application.find({ physicianId: authUser.userId })
+      const apps = await Application.find({ physicianId: new Types.ObjectId(authUser.userId) })
         .populate('jobId')
         .sort({ createdAt: -1 });
       return NextResponse.json({ applications: apps });
@@ -57,14 +58,14 @@ export async function POST(req: Request) {
     }
 
     // Check if duplicate
-    const existing = await Application.findOne({ jobId, physicianId: authUser.userId });
+    const existing = await Application.findOne({ jobId: new Types.ObjectId(jobId), physicianId: new Types.ObjectId(authUser.userId) });
     if (existing) {
       return NextResponse.json({ message: 'You have already applied' }, { status: 400 });
     }
 
     const application = new Application({
       jobId,
-      physicianId: authUser.userId,
+      physicianId: new Types.ObjectId(authUser.userId),
       status: 'Pending',
     });
 
