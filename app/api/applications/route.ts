@@ -23,7 +23,7 @@ export async function GET(req: Request) {
 
     if (authUser.role === 'Recruiter') {
       // Find all jobs owned by recruiter
-      const jobs = await Job.find({ recruiterId: authUser.userId }).select('_id');
+      const jobs = await Job.find({ recruiterId: new Types.ObjectId(authUser.userId) }).select('_id');
       const jobIds = jobs.map((j) => j._id);
 
       const apps = await Application.find({ jobId: { $in: jobIds } })

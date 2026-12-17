@@ -1,3 +1,4 @@
+import { Types } from "mongoose";
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import Job from '@/lib/models/Job';
@@ -16,7 +17,7 @@ export async function GET(req: Request) {
       if (!authUser || authUser.role !== 'Recruiter') {
         return NextResponse.json({ message: 'Unauthorized' }, { status: 403 });
       }
-      const jobs = await Job.find({ recruiterId: authUser.userId }).sort({ createdAt: -1 });
+      const jobs = await Job.find({ recruiterId: new Types.ObjectId(authUser.userId) }).sort({ createdAt: -1 });
       return NextResponse.json({ jobs });
     }
 
@@ -52,7 +53,7 @@ export async function POST(req: Request) {
       salaryDescription,
       companyName,
       experienceRequired,
-      recruiterId: authUser.userId,
+      recruiterId: new Types.ObjectId(authUser.userId),
       status: 'Pending Approval', // Default
     });
 

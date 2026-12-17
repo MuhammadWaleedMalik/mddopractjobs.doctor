@@ -7,7 +7,7 @@ export interface IJob extends Document {
   salaryDescription: string;
   companyName: string;
   experienceRequired: string;
-  recruiterId: mongoose.Schema.Types.ObjectId;
+  recruiterId: mongoose.Types.ObjectId;
   status: 'Pending Approval' | 'Approved/Active' | 'Closed';
   createdAt: Date;
   updatedAt: Date;
